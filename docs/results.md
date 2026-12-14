@@ -50,7 +50,7 @@ common folds: ['0', '1', '2']
 
 ## 5. YOLO detector - yolo11m_640
 
-- epochs: 80; best epoch 79: P 0.628, R 0.478, mAP50 0.505, mAP50-95 0.336
+- epochs: 150; best epoch 98: P 0.801, R 0.445, mAP50 0.508, mAP50-95 0.330
 
 ## 5. YOLO detector - yolo11s_512
 

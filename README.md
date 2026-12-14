@@ -89,9 +89,10 @@ python src/eval_grouped.py cnn_cv_d1.json && python src/emission_weight.py && py
 | — grouped LDV/LCV/HGV (TEPs classes) | macro F1 0.848, HGV recall 0.87 |
 | handcrafted shape + HOG + GBDT | acc 0.95, macro F1 0.38 |
 | frozen MobileNetV3 + logistic regression | acc 0.93, macro F1 0.36 |
-| YOLO11s detector, 512 px, 100 ep | mAP50 0.50 (car .93, van .67, pickup .68, truck .19, camping .51) |
-| YOLO11m detector, 640 px, 150 ep | see docs/results.md |
-| counting (YOLO11s, conf 0.6) | total bias 0 %, MAE 0.42 veh/img, exact per-class count 64 %, within ±1 vehicle 94 % |
+| YOLO11s detector, 512 px, 100 ep | mAP50 0.511 (car .93, van .67, pickup .68, truck .19, camping .51) |
+| YOLO11m detector, 640 px, 150 ep | mAP50 0.508 (car .93, van .74, pickup .62, truck .16, camping .58); big-4 classes avg ~0.70 |
+| counting, YOLO11m, conf 0.60 | total bias -0.8 %, MAE 0.41 veh/img, exact per-class count 66 %, within ±1 vehicle 93 % |
+| counting, YOLO11s, conf 0.60 | total bias 0 %, MAE 0.42 veh/img, exact 64 %, within ±1 vehicle 94 % |
 | GSD ladder (macro F1) | 12.5 cm 0.80 → 25 cm 0.70 → 50 cm 0.63 → 100 cm 0.53 (truck recall .64→.29) |
 
 Emission-relevant view (`src/emission_weight.py`, Tier-1 EFs, TEPs emission-mass shares 0.19/0.014/0.79):
@@ -104,8 +105,20 @@ confusion-matrix reweighting.
 `MingZx8/satellite` uses AerialDetection's **Faster R-CNN + RoI Transformer (R50-FPN, 1x, DOTA)**
 checkpoint `epoch_12.pth` (Google Drive, 422 MB), Google Static Maps zoom 19 + scale 2
 (≈0.108 m/px at Toronto), and reads only DOTA `small-vehicle` / `large-vehicle`.
-See `docs/baseline_traq2019.md` for the head-to-head on VEDAI (same val images, small/large-vehicle
-mapping) and its status.
+We loaded that exact checkpoint into mmrotate (`src/traq2019_host.py`) and ran both models on the
+same 399 VEDAI val images with the same 2-class mapping (small = car/van/pickup,
+large = truck/camping car) and the same AP50 protocol (`src/eval_ap.py`):
+
+| model | small-vehicle AP50 | large-vehicle AP50 | mAP50 |
+|---|---|---|---|
+| TRAQ 2019 RoI Transformer (DOTA checkpoint, zero-shot on VEDAI) | 0.201 | 0.002 | 0.102 |
+| YOLO11s, 512 px, 100 ep (this repo) | 0.926 | 0.390 | 0.658 |
+| YOLO11m, 640 px, 150 ep (this repo) | 0.934 | 0.517 | 0.725 |
+
+The 0.102 is zero-shot transfer (the 2019 framework cannot be fine-tuned here) and the paper's
+0.798-0.808 refers to Google zoom-19 imagery, so read this as "in-domain trained detector vs a
+generic 2019 DOTA checkpoint", not as the baseline's own accuracy. Details, class-row remapping
+and caveats: `docs/baseline_traq2019.md`.
 
 ## Data
 
