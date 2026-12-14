@@ -1,3 +1,8 @@
+"""Host the TRAQ 2019 RoI Transformer checkpoint (AerialDetection epoch_12.pth) in mmrotate.
+
+Env: py3.10, torch 1.13 CPU, mmcv-full 1.7.2, mmdet 2.28.2, mmrotate 0.3.4.
+Set TRAQ_CKPT to the path of epoch_12.pth (Google Drive link in MingZx8/satellite).
+"""
 import torch, sys, numpy as np, cv2, time, math
 from mmcv import ConfigDict
 from mmdet.models import build_detector
@@ -56,7 +61,8 @@ def build(angle_version='oc'):
             rcnn=dict(nms_pre=2000, min_bbox_size=0, score_thr=0.05,
                       nms=dict(type='nms_rotated', iou_thr=0.1), max_per_img=2000))))
     model = build_detector(cfg)
-    ck = torch.load('/tmp/ganji_model/epoch_12.pth', map_location='cpu')['state_dict']
+    import os
+    ck = torch.load(os.environ.get('TRAQ_CKPT', 'epoch_12.pth'), map_location='cpu')['state_dict']
     new = model.state_dict()
 
     def rename(k):
