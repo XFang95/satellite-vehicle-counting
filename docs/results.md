@@ -1,18 +1,18 @@
-# Vehicle type recognition from satellite imagery — results
+# Vehicle type recognition from satellite imagery - results
 
 ## 1. Crop classifier (ConvNeXt-Tiny, 128px, 5-fold image-level CV, 12.5 cm/px)
 
-- folds: 5; accuracy 0.964 ± 0.004; **macro F1 0.790 ± 0.047**
+- folds: 5; accuracy 0.964 +/- 0.004; **macro F1 0.790 +/- 0.047**
 - pooled OOF: acc 0.964, macro F1 0.775
 
-| class | n (OOF) | F1 (mean±std over folds) | recall (mean) | precision (mean) |
+| class | n (OOF) | F1 (mean+/-std over folds) | recall (mean) | precision (mean) |
 |---|---|---|---|---|
-| car | 5948 | 0.98 ± 0.00 | 0.98 | 0.98 |
-| van | 124 | 0.71 ± 0.06 | 0.72 | 0.70 |
-| pickup | 203 | 0.66 ± 0.04 | 0.64 | 0.68 |
-| truck | 36 | 0.70 ± 0.22 | 0.64 | 0.81 |
-| camping car | 83 | 0.91 ± 0.03 | 0.94 | 0.89 |
-| tractor | 10 | 0.77 ± 0.23 | 0.77 | 0.80 |
+| car | 5948 | 0.98 +/- 0.00 | 0.98 | 0.98 |
+| van | 124 | 0.71 +/- 0.06 | 0.72 | 0.70 |
+| pickup | 203 | 0.66 +/- 0.04 | 0.64 | 0.68 |
+| truck | 36 | 0.70 +/- 0.22 | 0.64 | 0.81 |
+| camping car | 83 | 0.91 +/- 0.03 | 0.94 | 0.89 |
+| tractor | 10 | 0.77 +/- 0.23 | 0.77 | 0.80 |
 
 OOF confusion matrix (rows=true, cols=pred), order: car, van, pickup, truck, camping car, tractor
 ```
@@ -48,11 +48,11 @@ common folds: ['0', '1', '2']
 
 - acc 0.930, macro F1 0.361; per-class F1: car 0.97, van 0.08, pickup 0.24, truck 0.33, camping car 0.55, tractor 0.00
 
-## 5. YOLO detector — yolo11m_640
+## 5. YOLO detector - yolo11m_640
 
 - epochs: 80; best epoch 79: P 0.628, R 0.478, mAP50 0.505, mAP50-95 0.336
 
-## 5. YOLO detector — yolo11s_512
+## 5. YOLO detector - yolo11s_512
 
 - epochs: 100; best epoch 51: P 0.718, R 0.490, mAP50 0.511, mAP50-95 0.331
 
